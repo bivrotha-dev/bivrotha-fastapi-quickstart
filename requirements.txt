@@ -1,0 +1,4 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+# switch to bivrotha>=0.1.0 once published on PyPI
+bivrotha @ git+https://github.com/bivrotha/bivrotha-python
