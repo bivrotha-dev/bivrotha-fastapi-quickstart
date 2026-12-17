@@ -1,0 +1,28 @@
+name: ci
+on:
+  push: { branches: [main, "ci/**"] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt httpx
+      - name: smoke (no consent -> nothing sent)
+        run: |
+          BIVROTHA_API_KEY=test python -c "
+          from fastapi.testclient import TestClient
+          from main import app
+          r = TestClient(app).post('/signup', json={'account_id': 'u1'})
+          assert r.json() == {'sent': False}, r.text
+          "
+  package-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/check-links.mjs --package .
