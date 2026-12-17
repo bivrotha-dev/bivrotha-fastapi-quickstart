@@ -30,7 +30,7 @@ curl -X POST localhost:8000/signup -H 'content-type: application/json' \
 
 | Variable | Meaning |
 | --- | --- |
-| `BIVROTHA_BASE_URL` | Edge URL, default `https://edge.bivrotha.net` |
+| `BIVROTHA_BASE_URL` | Edge URL, default `https://edge.bivrotha.com` |
 | `BIVROTHA_PROPERTY_ID` | Property id |
 | `BIVROTHA_API_KEY` | Property secret (keep private) |
 

@@ -10,7 +10,7 @@ app = FastAPI(title="Bivrotha FastAPI quickstart")
 def client(granted: bool) -> Bivrotha:
     # One client per request: consent is per visitor, and the SDK holds it on the client.
     b = Bivrotha(
-        os.environ.get("BIVROTHA_BASE_URL", "https://edge.bivrotha.net"),
+        os.environ.get("BIVROTHA_BASE_URL", "https://edge.bivrotha.com"),
         api_key=os.environ.get("BIVROTHA_API_KEY", ""),
         property_id=os.environ.get("BIVROTHA_PROPERTY_ID"),
     )
